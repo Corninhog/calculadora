@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ig: jjulio.w</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#1a1a1a;
+    margin:0;
+}
+
+.calculadora{
+    background:#2b2b2b;
+    padding:20px;
+    border-radius:15px;
+}
+
+#tela{
+    width:100%;
+    height:60px;
+    font-size:30px;
+    margin-bottom:10px;
+    text-align:right;
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:repeat(4,70px);
+    gap:10px;
+}
+
+button{
+    height:70px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.operador{
+    background:orange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+<input type="text" id="tela" readonly>
+
+<div class="botoes">
+<button onclick="escrever('7')">7</button>
+<button onclick="escrever('8')">8</button>
+<button onclick="escrever('9')">9</button>
+<button class="operador" onclick="escrever('/')">/</button>
+
+<button onclick="escrever('4')">4</button>
+<button onclick="escrever('5')">5</button>
+<button onclick="escrever('6')">6</button>
+<button class="operador" onclick="escrever('*')">*</button>
+
+<button onclick="escrever('1')">1</button>
+<button onclick="escrever('2')">2</button>
+<button onclick="escrever('3')">3</button>
+<button class="operador" onclick="escrever('-')">-</button>
+
+<button onclick="escrever('0')">0</button>
+<button onclick="escrever('.')">.</button>
+<button onclick="resolver()">=</button>
+<button class="operador" onclick="escrever('+')">+</button>
+
+<button onclick="limparTudo()">C</button>
+<button onclick="apagar()">⌫</button>
+</div>
+
+</div>
+
+<script>
+
+let tela = document.getElementById("tela");
+
+function escrever(valor){
+    tela.value += valor;
+}
+
+function limparTudo(){
+    tela.value = "";
+}
+
+function apagar(){
+    tela.value = tela.value.slice(0, -1);
+}
+
+function resolver(){
+
+    if(tela.value === ""){
+        return;
+    }
+
+    try{
+        tela.value = Function("return " + tela.value)();
+    }
+
+    catch{
+        tela.value = "Erro";
+    }
+}
+
+</script>
+
+</body>
+</html>
